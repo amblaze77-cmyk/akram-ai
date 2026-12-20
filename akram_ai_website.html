@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b211b">
+  <meta name="description" content="Akram's personal digital space — explore, learn, play and reflect.">
+  <title>akram.ai | عالم أكرم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#081a16; --bg2:#0d2821; --panel:#12352b; --panel2:#173e32;
+      --gold:#d8bd7b; --gold2:#f0dfad; --cream:#f7f1e4; --muted:#b9c8bd;
+      --line:rgba(216,189,123,.22); --shadow:0 18px 55px rgba(0,0,0,.22);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 80% 0%,#173d30 0%,transparent 42%),var(--bg);color:var(--cream);font:15px/1.7 "DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,26,22,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-size:16px;font-weight:800;letter-spacing:.19em;color:var(--cream)}
+    .brand span{color:var(--gold)}
+    .navlinks{display:flex;gap:22px;color:var(--muted);font-size:13px}
+    .navlinks a:hover{color:var(--gold2)}
+    .hero{padding:86px 0 66px;display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
+    .eyebrow,.tag{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-size:clamp(42px,7vw,76px);line-height:1.04;letter-spacing:-.055em;margin:15px 0}
+    h1 .gold{color:var(--gold2)}
+    .arabic{font-family:"Amiri",serif;direction:rtl}
+    .hero .arabic{font-size:clamp(28px,4vw,43px);color:var(--gold2);margin:0 0 8px}
+    .intro{color:var(--muted);max-width:570px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);padding:11px 18px;border-radius:999px;color:var(--gold2);font-size:13px;background:transparent;cursor:pointer;transition:.2s}
+    .btn:hover{background:var(--gold);color:#10251e;transform:translateY(-2px)}
+    .btn.filled{background:var(--gold);color:#10251e}
+    .heroart{min-height:350px;border:1px solid var(--line);border-radius:28px;display:grid;place-items:center;text-align:center;padding:30px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(216,189,123,.12),transparent 48%),repeating-linear-gradient(45deg,transparent 0 18px,rgba(216,189,123,.035) 18px 19px),var(--panel);box-shadow:var(--shadow)}
+    .heroart:before,.heroart:after{content:"✧";position:absolute;color:rgba(216,189,123,.35);font-size:110px}
+    .heroart:before{top:12px;left:22px}.heroart:after{bottom:0;right:25px}
+    .seal{width:190px;height:190px;border:1px solid rgba(216,189,123,.65);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(216,189,123,.05),0 0 0 24px rgba(216,189,123,.035)}
+    .seal span{font-family:"Amiri",serif;font-size:56px;color:var(--gold2);direction:rtl}
+    .seal small{display:block;font:10px "DM Sans",sans-serif;letter-spacing:.22em;color:var(--muted);margin-top:-35px}
+    section{padding:48px 0;border-top:1px solid var(--line)}
+    .sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:23px}
+    .sectionhead h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.04em;margin:4px 0}
+    .muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .card{background:linear-gradient(145deg,rgba(255,255,255,.035),transparent),var(--panel);border:1px solid var(--line);border-radius:19px;padding:21px;min-height:155px;box-shadow:var(--shadow)}
+    .card h3{margin:8px 0;font-size:18px}.card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+    .link{color:var(--gold2);font-size:13px}.link:hover{text-decoration:underline}
+    .surah{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .surah .arabic{font-size:28px;color:var(--gold2)}
+    .gamebox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:23px}
+    .board{display:grid;grid-template-columns:repeat(3,68px);gap:8px;margin:16px 0}
+    .cell{height:68px;border-radius:13px;border:1px solid var(--line);background:#0c251e;color:var(--gold2);font-size:25px;cursor:pointer}
+    .cell:hover{background:var(--panel2)}
+    .status{color:var(--gold2);font-size:13px;min-height:24px}
+    .quiz-options{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+    .quiz-options button{border:1px solid var(--line);border-radius:12px;background:#0c251e;color:var(--cream);padding:10px 14px;cursor:pointer}
+    .quiz-options button:hover{border-color:var(--gold)}
+    .quote{font-family:"Amiri",serif;font-size:27px;line-height:1.6;color:var(--gold2);direction:rtl;text-align:center}
+    footer{padding:36px 0 48px;color:var(--muted);font-size:12px;text-align:center}
+    .footarabic{font:22px "Amiri",serif;color:var(--gold2);direction:rtl;margin-bottom:8px}
+    .notice{font-size:11px;color:#9fb3a5;margin-top:12px}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:54px}.heroart{min-height:260px}.grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:11px;font-size:11px}}
+    @media(max-width:520px){.grid{grid-template-columns:1fr}.navlinks a:nth-child(2){display:none}.sectionhead{display:block}.nav{height:64px}.hero{gap:25px}.heroart{min-height:220px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">AKRAM<span>.AI</span></a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#discover">Discover</a><a href="#quran">Quran</a><a href="#games">Games</a><a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">A PERSONAL DIGITAL SPACE · EST. 2026</div>
+      <h1>Welcome to<br><span class="gold">my world.</span></h1>
+      <p class="arabic">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ</p>
+      <p class="intro">A calm little corner made for curiosity, creativity and reflection. Explore something meaningful, enjoy a small game, and leave with a new idea.</p>
+      <div class="actions">
+        <a class="btn filled" href="#discover">Explore the space ↘</a>
+        <a class="btn" href="#about">Get to know me</a>
+      </div>
+    </div>
+    <div class="heroart" aria-label="Decorative Arabic calligraphy-inspired design">
+      <div class="seal"><div><span>أكرم</span><small>AKRAM'S SPACE</small></div></div>
+    </div>
+  </div>
+
+  <section id="discover">
+    <div class="sectionhead"><div><div class="eyebrow">THE COLLECTION</div><h2>Explore something beautiful.</h2></div><span class="muted">01 / Discover</span></div>
+    <div class="grid">
+      <article class="card"><div class="tag">READ · REFLECT</div><h3>Quran corner</h3><p>Read Surahs, explore translations and listen to recitations from trusted Quran resources.</p><a class="link" href="#quran">Visit Quran corner ↗</a></article>
+      <article class="card"><div class="tag">PLAY · RESET</div><h3>Mini games</h3><p>Take a short break with a classic game and a quick knowledge challenge.</p><a class="link" href="#games">Play now ↗</a></article>
+      <article class="card"><div class="tag">LEARN · GROW</div><h3>Knowledge notes</h3><p>Small reminders about learning, digital safety, creativity and everyday curiosity.</p><a class="link" href="#learn">Explore notes ↗</a></article>
+    </div>
+  </section>
+
+  <section id="quran">
+    <div class="sectionhead"><div><div class="eyebrow">THE NOBLE QURAN</div><h2>A moment for reflection.</h2></div><span class="muted">02 / Quran</span></div>
+    <p class="muted">Read the Quran in Arabic, explore translations, or listen to recitation. Links open Quran.com.</p>
+    <div class="grid">
+      <article class="card"><div class="tag">OPENING · 1</div><div class="surah"><h3>Al-Fātiḥah</h3><span class="arabic">الفَاتِحَة</span></div><p>The Opening · 7 verses</p><a class="link" href="https://quran.com/1" target="_blank" rel="noopener noreferrer">Read and listen ↗</a></article>
+      <article class="card"><div class="tag">THE CAVE · 18</div><div class="surah"><h3>Al-Kahf</h3><span class="arabic">الكهف</span></div><p>The Cave · 110 verses</p><a class="link" href="https://quran.com/18" target="_blank" rel="noopener noreferrer">Read and listen ↗</a></article>
+      <article class="card"><div class="tag">THE SINCERITY · 112</div><div class="surah"><h3>Al-Ikhlāṣ</h3><span class="arabic">الإخلاص</span></div><p>The Sincerity · 4 verses</p><a class="link" href="https://quran.com/112" target="_blank" rel="noopener noreferrer">Read and listen ↗</a></article>
+      <article class="card"><div class="tag">THE MERCY · 55</div><div class="surah"><h3>Ar-Raḥmān</h3><span class="arabic">الرحمن</span></div><p>The Most Merciful · 78 verses</p><a class="link" href="https://quran.com/55" target="_blank" rel="noopener noreferrer">Read and listen ↗</a></article>
+      <article class="card"><div class="tag">THE KINGDOM · 67</div><div class="surah"><h3>Al-Mulk</h3><span class="arabic">الملك</span></div><p>The Sovereignty · 30 verses</p><a class="link" href="https://quran.com/67" target="_blank" rel="noopener noreferrer">Read and listen ↗</a></article>
+      <article class="card"><div class="tag">QURAN RESOURCE</div><h3>Explore all Surahs</h3><p>Browse the complete Quran with Arabic text, translations and audio.</p><a class="link" href="https://quran.com/" target="_blank" rel="noopener noreferrer">Open Quran.com ↗</a></article>
+    </div>
+    <p class="notice">Please refer to a trusted translation and qualified teachers for detailed interpretation.</p>
+  </section>
+
+  <section id="games">
+    <div class="sectionhead"><div><div class="eyebrow">AKRAM.AI ARCADE</div><h2>Choose your next challenge.</h2></div><span class="muted">03 / Play</span></div>
+    <p class="muted">A growing arcade with thousands of randomized rounds. Pick a game and beat your best score.</p>
+    <div class="grid">
+      <div class="gamebox">
+        <div class="tag">01 · TIC-TAC-TOE</div>
+        <h3>Noughts & crosses</h3>
+        <p class="muted">Play with a friend on the same device.</p>
+        <div class="board" id="board" aria-label="Tic tac toe board"></div>
+        <div class="status" id="gameStatus" aria-live="polite">X's turn</div>
+        <button class="btn" type="button" id="restart">Restart game</button>
+      </div>
+      <div class="gamebox">
+        <div class="tag">02 · QUICK QUIZ</div>
+        <h3 id="question">Which planet is known as the Red Planet?</h3>
+        <p class="muted">New questions are shuffled each round.</p>
+        <div class="quiz-options" id="answers"></div>
+        <div class="status" id="quizStatus" aria-live="polite"></div>
+        <button class="btn" type="button" id="nextQuestion">New question</button>
+      </div>
+      <div class="gamebox">
+        <div class="tag">03 · NUMBER NINJA</div>
+        <h3>Guess the secret number</h3>
+        <p class="muted">I'm thinking of a number from 1 to 100. Can you find it?</p>
+        <div class="copyrow"><input id="numberGuess" type="number" min="1" max="100" placeholder="Your guess" aria-label="Your number guess"><button class="btn" id="guessBtn" type="button">Guess</button></div>
+        <div class="status" id="guessStatus" aria-live="polite">You have 7 attempts. Good luck!</div>
+        <button class="btn" id="newNumber" type="button">New round</button>
+      </div>
+      <div class="gamebox">
+        <div class="tag">04 · MEMORY FLIP</div>
+        <h3>Match the symbols</h3>
+        <p class="muted">Find all matching pairs. Try to use as few moves as possible.</p>
+        <div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:15px 0"></div>
+        <div class="status" id="memoryStatus" aria-live="polite">Moves: 0</div>
+        <button class="btn" id="memoryRestart" type="button">Shuffle cards</button>
+      </div>
+      <div class="gamebox">
+        <div class="tag">05 · REACTION TEST</div>
+        <h3>Test your reflexes</h3>
+        <p class="muted">Press start, wait for the panel to turn gold, then tap it as fast as you can.</p>
+        <button id="reactionPad" type="button" style="width:100%;min-height:105px;border:1px solid var(--line);border-radius:14px;background:#0c251e;color:var(--gold2);font-weight:700;cursor:pointer">Press start</button>
+        <div class="status" id="reactionStatus" aria-live="polite">Ready when you are.</div>
+      </div>
+      <div class="gamebox">
+        <div class="tag">06 · DAILY CHALLENGE</div>
+        <h3>Endless challenge generator</h3>
+        <p class="muted">Generate a fresh brain teaser. There are more than 10,000 possible randomized rounds across the arcade.</p>
+        <div id="dailyChallenge" style="padding:15px;border-radius:13px;background:#0c251e;color:var(--gold2);margin:14px 0">Tap below for a challenge.</div>
+        <button class="btn" id="newChallenge" type="button">Generate challenge</button>
+      </div>
+    </div>
+    <p class="notice">The arcade provides thousands of randomized rounds and combinations—not 10,000 separately developed game titles.</p>
+  </section>
+  <section id="learn">
+    <div class="sectionhead"><div><div class="eyebrow">SMALL NOTES, BIG IDEAS</div><h2>Keep learning.</h2></div><span class="muted">04 / Learn</span></div>
+    <div class="grid">
+      <article class="card"><div class="tag">DIGITAL SAFETY</div><h3>Protect your accounts</h3><p>Use unique passwords, turn on two-factor authentication and never share login codes.</p></article>
+      <article class="card"><div class="tag">CURIOSITY</div><h3>Ask better questions</h3><p>When you learn something new, ask why it works and where you can verify it.</p></article>
+      <article class="card"><div class="tag">CREATIVITY</div><h3>Make something small</h3><p>A little progress each day can become a skill, a project or a useful habit.</p></article>
+      <article class="card"><div class="tag">ONLINE PRIVACY</div><h3>Share thoughtfully</h3><p>Check who can see your posts, review app permissions and think before sharing personal details.</p></article>
+      <article class="card"><div class="tag">FOCUS</div><h3>Learn in short sessions</h3><p>Try focused study periods with short breaks, then revisit what you learned.</p></article>
+      <article class="card"><div class="tag">KINDNESS</div><h3>Leave things better</h3><p>Use your knowledge to help others and make your online spaces welcoming.</p></article>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sectionhead"><div><div class="eyebrow">A LITTLE ABOUT ME</div><h2>Behind this space.</h2></div><span class="muted">05 / Connect</span></div>
+    <div class="grid">
+      <article class="card"><div class="tag">THE PERSON</div><h3>Akram</h3><p>Curious by nature. Interested in ideas, technology, creativity and discovering new things.</p></article>
+      <article class="card"><div class="tag">SAY HELLO</div><h3>Instagram</h3><p>Find me on Instagram and say hello.</p><a class="link" href="https://www.instagram.com/akramshareef630/" target="_blank" rel="noopener noreferrer">@akramshareef630 ↗</a></article>
+      <article class="card"><div class="tag">A THOUGHT</div><div class="quote">وَقُل رَّبِّ زِدْنِي عِلْمًا</div><p>“My Lord, increase me in knowledge.” — Quran 20:114</p><a class="link" href="https://quran.com/20/114" target="_blank" rel="noopener noreferrer">Read the verse ↗</a></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footarabic">أهلاً وسهلاً</div>
+    <strong>AKRAM.AI · عالم أكرم</strong><br>
+    Made with care · A little space for discovery and reflection.
+    <p class="notice">This website may send a basic visit event to its configured site owner notification service. No Instagram identity is accessed.</p>
+  </div>
+</footer>
+
+<script>
+  // 01 · Tic-tac-toe
+  const board = document.getElementById('board');
+  const gameStatus = document.getElementById('gameStatus');
+  let cells = Array(9).fill('');
+  let player = 'X';
+  let gameOver = false;
+  const winningLines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  function renderBoard() {
+    board.innerHTML = '';
+    cells.forEach((value, index) => {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'cell'; button.textContent = value;
+      button.setAttribute('aria-label', `Square ${index + 1}: ${value || 'empty'}`);
+      button.addEventListener('click', () => playMove(index)); board.appendChild(button);
+    });
+    if (!gameOver) gameStatus.textContent = `${player}'s turn`;
+  }
+  function playMove(index) {
+    if (cells[index] || gameOver) return;
+    cells[index] = player;
+    const won = winningLines.some(line => line.every(i => cells[i] === player));
+    if (won) { gameOver = true; gameStatus.textContent = `${player} wins! Well played.`; }
+    else if (cells.every(Boolean)) { gameOver = true; gameStatus.textContent = "It's a draw!"; }
+    else player = player === 'X' ? 'O' : 'X';
+    renderBoard();
+  }
+  function resetGame() { cells = Array(9).fill(''); player = 'X'; gameOver = false; renderBoard(); }
+  document.getElementById('restart').addEventListener('click', resetGame);
+  renderBoard();
+
+  // 02 · Randomized general-knowledge quiz
+  const quizQuestions = [
+    {q:'Which planet is known as the Red Planet?',a:['Venus','Mars','Jupiter'],c:'Mars'},
+    {q:'How many sides does a hexagon have?',a:['Five','Six','Eight'],c:'Six'},
+    {q:'Which ocean is the largest?',a:['Atlantic','Indian','Pacific'],c:'Pacific'},
+    {q:'What gas do plants absorb from the air?',a:['Carbon dioxide','Oxygen','Helium'],c:'Carbon dioxide'},
+    {q:'What is the largest mammal?',a:['African elephant','Blue whale','Giraffe'],c:'Blue whale'},
+    {q:'Which instrument has keys, pedals and strings?',a:['Piano','Flute','Drum'],c:'Piano'},
+    {q:'How many minutes are in two hours?',a:['100','120','140'],c:'120'},
+    {q:'Which is the closest star to Earth?',a:['Sirius','The Sun','Polaris'],c:'The Sun'},
+    {q:'What is the chemical symbol for gold?',a:['Ag','Au','Gd'],c:'Au'},
+    {q:'Which continent is the Sahara Desert in?',a:['Asia','Africa','Australia'],c:'Africa'},
+    {q:'How many colours are traditionally listed in a rainbow?',a:['Five','Seven','Nine'],c:'Seven'},
+    {q:'What is the hardest natural substance?',a:['Quartz','Diamond','Granite'],c:'Diamond'}
+  ];
+  let lastQuestion = -1;
+  function showRandomQuestion() {
+    let index;
+    do { index = Math.floor(Math.random() * quizQuestions.length); } while (index === lastQuestion && quizQuestions.length > 1);
+    lastQuestion = index;
+    const item = quizQuestions[index];
+    document.getElementById('question').textContent = item.q;
+    document.getElementById('quizStatus').textContent = '';
+    const answers = document.getElementById('answers'); answers.innerHTML = '';
+    [...item.a].sort(() => Math.random() - .5).forEach(answer => {
+      const button = document.createElement('button');
+      button.type = 'button'; button.textContent = answer;
+      button.addEventListener('click', () => {
+        document.getElementById('quizStatus').textContent = answer === item.c ? 'Correct! Brilliant work ✨' : `Not quite — the answer is ${item.c}.`;
+        [...answers.querySelectorAll('button')].forEach(b => b.disabled = true);
+      });
+      answers.appendChild(button);
+    });
+  }
+  document.getElementById('nextQuestion').addEventListener('click', showRandomQuestion);
+  showRandomQuestion();
+
+  // 03 · Number Ninja
+  let secretNumber, guessesLeft;
+  const guessInput = document.getElementById('numberGuess');
+  const guessStatus = document.getElementById('guessStatus');
+  function startNumberGame() {
+    secretNumber = Math.floor(Math.random() * 100) + 1; guessesLeft = 7;
+    guessInput.value = ''; guessInput.disabled = false;
+    document.getElementById('guessBtn').disabled = false;
+    guessStatus.textContent = 'You have 7 attempts. Good luck!';
+  }
+  document.getElementById('guessBtn').addEventListener('click', () => {
+    const guess = Number(guessInput.value);
+    if (!Number.isInteger(guess) || guess < 1 || guess > 100) { guessStatus.textContent = 'Enter a whole number from 1 to 100.'; return; }
+    guessesLeft--;
+    if (guess === secretNumber) {
+      guessStatus.textContent = `You got it! The secret number was ${secretNumber}. 🎉`;
+      guessInput.disabled = true; document.getElementById('guessBtn').disabled = true;
+    } else if (guessesLeft === 0) {
+      guessStatus.textContent = `Game over! The number was ${secretNumber}. Try again!`;
+      guessInput.disabled = true; document.getElementById('guessBtn').disabled = true;
+    } else {
+      guessStatus.textContent = `${guess < secretNumber ? 'Too low' : 'Too high'} — ${guessesLeft} attempt${guessesLeft === 1 ? '' : 's'} left.`;
+    }
+  });
+  document.getElementById('newNumber').addEventListener('click', startNumberGame);
+  guessInput.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('guessBtn').click(); });
+  startNumberGame();
+
+  // 04 · Memory matching game
+  const memorySymbols = ['🌙','⭐','🌿','🕌','✨','📚','🌸','💎'];
+  const memoryBoard = document.getElementById('memoryBoard');
+  const memoryStatus = document.getElementById('memoryStatus');
+  let memoryDeck = [], flipped = [], matched = new Set(), moves = 0, lockBoard = false;
+  function setupMemory() {
+    memoryDeck = [...memorySymbols, ...memorySymbols].sort(() => Math.random() - .5);
+    flipped = []; matched = new Set(); moves = 0; lockBoard = false;
+    drawMemory();
+  }
+  function drawMemory() {
+    memoryBoard.innerHTML = '';
+    memoryDeck.forEach((symbol, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = matched.has(i) || flipped.includes(i) ? symbol : '？';
+      b.setAttribute('aria-label', matched.has(i) || flipped.includes(i) ? symbol : 'Hidden card');
+      b.style.cssText = 'min-height:62px;border:1px solid var(--line);border-radius:12px;background:#0c251e;color:var(--gold2);font-size:23px;cursor:pointer';
+      b.disabled = matched.has(i) || flipped.includes(i);
+      b.addEventListener('click', () => flipMemory(i)); memoryBoard.appendChild(b);
+    });
+    memoryStatus.textContent = matched.size === memoryDeck.length ? `Completed in ${moves} moves! 🎉` : `Moves: ${moves} · Pairs: ${matched.size / 2}/8`;
+  }
+  function flipMemory(i) {
+    if (lockBoard || flipped.length === 2 || matched.has(i) || flipped.includes(i)) return;
+    flipped.push(i); drawMemory();
+    if (flipped.length === 2) {
+      moves++;
+      if (memoryDeck[flipped[0]] === memoryDeck[flipped[1]]) {
+        flipped.forEach(n => matched.add(n)); flipped = []; drawMemory();
+      } else {
+        lockBoard = true;
+        setTimeout(() => { flipped = []; lockBoard = false; drawMemory(); }, 750);
+      }
+    }
+  }
+  document.getElementById('memoryRestart').addEventListener('click', setupMemory);
+  setupMemory();
+
+  // 05 · Reaction test
+  const reactionPad = document.getElementById('reactionPad');
+  const reactionStatus = document.getElementById('reactionStatus');
+  let reactionState = 'idle', reactionTimer = null, reactionStarted = 0;
+  reactionPad.addEventListener('click', () => {
+    if (reactionState === 'idle' || reactionState === 'done') {
+      reactionState = 'waiting'; reactionPad.textContent = 'Wait for gold…';
+      reactionPad.style.background = '#0c251e'; reactionStatus.textContent = 'Stay ready…';
+      reactionTimer = setTimeout(() => {
+        reactionState = 'go'; reactionStarted = performance.now();
+        reactionPad.textContent = 'TAP NOW!'; reactionPad.style.background = 'var(--gold)';
+        reactionPad.style.color = '#10251e'; reactionStatus.textContent = 'Quick!';
+      }, 1200 + Math.random() * 2800);
+    } else if (reactionState === 'waiting') {
+      clearTimeout(reactionTimer); reactionState = 'done';
+      reactionPad.textContent = 'Too soon — try again'; reactionStatus.textContent = 'Wait until the panel turns gold.';
+    } else if (reactionState === 'go') {
+      const ms = Math.round(performance.now() - reactionStarted); reactionState = 'done';
+      reactionPad.textContent = 'Play again'; reactionPad.style.background = '#0c251e';
+      reactionPad.style.color = 'var(--gold2)'; reactionStatus.textContent = `Your reaction time: ${ms} ms`;
+    }
+  });
+
+  // 06 · Procedural challenge generator: thousands of possible rounds
+  const challengeEl = document.getElementById('dailyChallenge');
+  const challengeTemplates = [
+    () => { const a = 2 + Math.floor(Math.random()*30), b = 2 + Math.floor(Math.random()*30); return {q:`Quick maths: what is ${a} × ${b}?`, a:String(a*b)}; },
+    () => { const n = 10 + Math.floor(Math.random()*90); return {q:`What is ${n} + ${Math.floor(Math.random()*100)}?`, a:'Add the two numbers carefully.'}; },
+    () => { const words = ['curiosity','harmony','journey','lantern','pattern','respect','wonder','balance','courage','imagine']; const w = words[Math.floor(Math.random()*words.length)]; return {q:`Word challenge: write “${w}” backwards.`, a:w.split('').reverse().join('')}; },
+    () => { const n = 3 + Math.floor(Math.random()*12); return {q:`Sequence: ${n}, ${n+3}, ${n+6}, ${n+9}, __. What comes next?`, a:String(n+12)}; },
+    () => { const n = 2 + Math.floor(Math.random()*20); return {q:`If you have ${n} dates and share them equally among 2 people, how many does each get?`, a:String(n/2)}; }
+  ];
+  function makeChallenge() {
+    const item = challengeTemplates[Math.floor(Math.random()*challengeTemplates.length)]();
+    challengeEl.innerHTML = '';
+    const prompt = document.createElement('p'); prompt.textContent = item.q; prompt.style.margin = '0 0 10px';
+    const input = document.createElement('input'); input.placeholder = 'Type your answer'; input.setAttribute('aria-label','Challenge answer');
+    const check = document.createElement('button'); check.type = 'button'; check.className = 'btn'; check.textContent = 'Check answer';
+    const result = document.createElement('div'); result.className = 'status'; result.style.marginTop = '9px';
+    check.addEventListener('click', () => {
+      const typed = input.value.trim().toLowerCase();
+      result.textContent = typed === item.a.toLowerCase() ? 'Correct! You solved it. 🌟' : `Keep thinking — hint/answer: ${item.a}`;
+    });
+    challengeEl.append(prompt, input, check, result);
+  }
+  document.getElementById('newChallenge').addEventListener('click', makeChallenge);
+
+  /*
+    OWNER VISIT NOTIFICATIONS:
+    A static HTML file cannot securely send a notification to you by itself.
+    To enable notifications, deploy a backend endpoint and replace the URL below.
+    The endpoint should accept a POST request and forward a minimal visit alert
+    to your chosen channel (for example, email or Telegram). Do not put bot tokens
+    or private API keys in this public HTML file.
+  */
+  const VISIT_NOTIFICATION_ENDPOINT = ''; // Example: https://your-domain.com/api/visit
+  if (VISIT_NOTIFICATION_ENDPOINT) {
+    fetch(VISIT_NOTIFICATION_ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({event: 'page_visit', page: location.pathname, timestamp: new Date().toISOString()}),
+      keepalive: true
+    }).catch(() => {
+      // A notification failure should never interrupt the visitor's experience.
+    });
+  }
+</script>
+</body>
+</html>
